@@ -7,11 +7,11 @@ export class UsersController {
   constructor(private readonly usersService: UsersService) {}
   @Post()
   create(@Body() dto: CreateUserDto) {
-    return this.usersService.create(dto);
+    return this.usersService.createUser(dto);
   }
 
   @Get()
   findAll() {
-    return this.usersService.findAll();
+    return this.usersService.getAllUsers();
   }
 }

@@ -1,20 +1,21 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
+import { PrismaService } from 'src/common/prisma.service';
 
-type User = { id: number; email: string; name: string };
+type User = { id: number; email: string; name: string; address: string };
 
 @Injectable()
 export class UsersService {
-  private idSeq = 1;
-  private users: User[] = [];
+  constructor(private prisma: PrismaService) {}
 
-  create(dto: CreateUserDto): User {
-    const user: User = { id: this.idSeq++, email: dto.email, name: dto.name };
-    this.users.push(user);
-    return user;
+  async createUser(data: CreateUserDto): Promise<User> {
+    return this.prisma.user.create({
+      data,
+    });
   }
 
-  findAll(): User[] {
-    return this.users;
+  async getAllUsers() {
+    const users = await this.prisma.user.findMany();
+    return users;
   }
 }
