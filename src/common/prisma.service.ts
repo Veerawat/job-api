@@ -13,8 +13,8 @@ export class PrismaService extends PrismaClient implements OnModuleInit {
     if (!url) throw new Error('DATABASE_URL is missing');
 
     // eslint-disable-next-line @typescript-eslint/no-unsafe-call
-    const pool = new Pool({ connectionString: url }); // ✅ ใช้ url ที่เช็คแล้ว
-    super({ adapter: new PrismaPg(pool) }); // ✅ ส่ง pool ให้ adapter
+    const pool = new Pool({ connectionString: url });
+    super({ adapter: new PrismaPg(pool) });
   }
 
   async onModuleInit() {
